@@ -96,10 +96,10 @@ dialog{width:min(520px,92%);background:#170e11;color:white;border:1px solid #743
 <dialog id="details"><button class="close" id="closeDialog">×</button><div id="detailContent"></div></dialog>
 <script>
 const starter=[
- {id:"starter1",name:"Dragon Ball GT",category:"Contenido",description:"Proyecto de mod inspirado en Dragon Ball GT para Terraria móvil.",version:"En desarrollo · Bunny Loader",symbol:"🐉",url:"",fileName:"",image:""},
  {id:"starter2",name:"Infernal Foruion",category:"Jefes",description:"Un proyecto de jefe infernal con presencia imponente y nuevos desafíos.",version:"Concepto en desarrollo",symbol:"🔥",url:"",fileName:"",image:""}
 ];
 let mods=JSON.parse(localStorage.getItem("tmh_mods")||"null")||starter;
+mods=mods.filter(m=>m.id!=="starter1" && m.name!=="Dragon Ball GT");
 const objectUrls=[];
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("tmh_mods",JSON.stringify(mods));}
