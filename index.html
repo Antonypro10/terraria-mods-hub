@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100909">
+<title>Terraria Mods Hub</title>
+<style>
+:root{--bg:#0b0809;--panel:#171012;--panel2:#211416;--red:#ef3434;--red2:#a80f20;--text:#f7eeee;--muted:#b99fa2;--line:#3b2025;--gold:#ffb15c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#57151d 0,transparent 38%),linear-gradient(180deg,#10090b,#090708 65%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#0c0809eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.4px}.brandmark{width:40px;height:40px;display:grid;place-items:center;background:linear-gradient(145deg,#ff4848,#810b1c);border-radius:12px;box-shadow:0 0 24px #e5263c55;font-size:22px}.brand span:last-child{color:#ff5757}.links{display:flex;gap:24px;color:var(--muted);font-weight:650}.links a:hover{color:white}.navbtn,.primary,.secondary{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.navbtn,.primary{background:linear-gradient(135deg,#fa4545,#a80f20);color:white;box-shadow:0 8px 25px #a80f2033}.secondary{background:#281619;color:#ffdfe1;border:1px solid #613039}.hero{padding:76px 0 52px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ff7777;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}.dot{width:7px;height:7px;border-radius:50%;background:#ff4949;box-shadow:0 0 12px #ff4949}.hero h1{font-size:clamp(42px,6vw,74px);line-height:.98;letter-spacing:-3px;margin:18px 0}.hero h1 em{font-style:normal;color:#ff4545;text-shadow:0 0 30px #d21c2c55}.hero p{color:var(--muted);font-size:17px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{min-height:300px;border:1px solid #60232b;border-radius:24px;background:radial-gradient(circle at 50% 42%,#8c1b27 0,#39131a 36%,#160d10 72%);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 22px 70px #0008}.hero-art:before,.hero-art:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ff666633;border-radius:50%;transform:rotate(30deg) scaleY(.45)}.hero-art:after{width:320px;height:320px;transform:rotate(-25deg) scaleY(.45)}.sigil{width:170px;height:210px;position:relative;z-index:1;filter:drop-shadow(0 0 22px #ff263f)}
+.sigil svg{width:100%;height:100%;display:block;overflow:visible}.art-caption{position:absolute;bottom:18px;left:20px;color:#ffc4c4;font-size:11px;letter-spacing:2px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 54px}.stat{background:#160e10;border:1px solid var(--line);border-radius:14px;padding:17px}.stat b{display:block;font-size:25px}.stat small{color:var(--muted)}
+section{padding:24px 0 45px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.section-head h2{font-size:27px;margin:0}.section-head p{color:var(--muted);margin:5px 0 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:200px;background:#150e10;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:white}.filter{background:#150e10;border:1px solid var(--line);border-radius:10px;color:#f5dfe1;padding:11px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mod{background:linear-gradient(180deg,#1c1114,#120c0e);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.mod:hover{transform:translateY(-4px);border-color:#9c303b;box-shadow:0 14px 35px #0007}.cover{height:150px;background:radial-gradient(circle at 50% 40%,#86212b,#2b1015 65%,#150d0f);display:grid;place-items:center;font-size:54px;position:relative}.cover img{width:100%;height:100%;object-fit:cover}.cover .tag{position:absolute;top:12px;left:12px;background:#190d10dd;border:1px solid #74313a;color:#ffb8bb;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:900;text-transform:uppercase}.modbody{padding:16px}.modbody h3{margin:0 0 6px;font-size:18px}.modbody p{color:var(--muted);font-size:13px;min-height:40px;margin:0 0 13px}.meta{display:flex;justify-content:space-between;align-items:center;color:#d6b8bb;font-size:11px;margin-bottom:14px}.modbody button{width:100%}.empty{grid-column:1/-1;border:1px dashed #673039;border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+.publish{background:linear-gradient(120deg,#281014,#160d10);border:1px solid #672832;border-radius:20px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.publish h2{font-size:28px;margin:8px 0}.publish p{color:var(--muted)}.formgrid{display:grid;gap:11px}.field{display:grid;gap:6px;color:#e8cdd0;font-size:12px;font-weight:750}.field input,.field textarea,.field select{width:100%;background:#0e090a;border:1px solid #4a252b;border-radius:9px;color:white;padding:11px}.field textarea{min-height:75px;resize:vertical}.field input[type=file]{padding:9px}.hint{font-size:11px;color:#b99fa2}.notice{border-left:3px solid var(--gold);background:#211710;padding:12px 14px;border-radius:7px;color:#e8cdb2;font-size:12px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+dialog{width:min(520px,92%);background:#170e11;color:white;border:1px solid #74313a;border-radius:16px;padding:22px;box-shadow:0 25px 80px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}dialog h3{margin-top:0}dialog p{color:var(--muted)}.close{float:right;background:transparent;color:#ffbaba;border:0;font-size:22px;cursor:pointer}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:230px}.grid{grid-template-columns:repeat(2,1fr)}.publish{grid-template-columns:1fr}.links{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}.hero h1{letter-spacing:-2px}.section-head{align-items:start;flex-direction:column}.nav{height:64px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#"><span class="brandmark">🔥</span><span>TERRARIA <span>MODS HUB</span></span></a>
+ <nav class="links"><a href="#mods">Explorar mods</a><a href="#publicar">Publicar</a><a href="#acerca">Acerca de</a></nav>
+ <a class="navbtn" href="#publicar">＋ Publicar mod</a>
+</div></header>
+<main class="wrap">
+ <div class="hero">
+  <div><div class="eyebrow"><i class="dot"></i> Forja de mods · Terraria móvil</div>
+   <h1>DESATA EL<br><em>INFIERNO.</em></h1>
+   <p>Descubre y comparte mods para Terraria y Bunny Loader. Nuevos jefes, armas, armaduras y aventuras creadas por la comunidad.</p>
+   <div class="actions"><a class="primary" href="#mods">Explorar mods ↓</a><a class="secondary" href="#publicar">Subir mi mod</a></div>
+  </div>
+  <div class="hero-art"><div class="sigil" role="img" aria-label="Espada infernal con emblema de calavera">
+   <svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ee"/><stop offset=".28" stop-color="#ff6b70"/><stop offset=".62" stop-color="#c51d31"/><stop offset="1" stop-color="#5e0917"/></linearGradient>
+     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb0a8"/><stop offset=".5" stop-color="#a92735"/><stop offset="1" stop-color="#4b1019"/></linearGradient>
+    </defs>
+    <!-- Hoja -->
+    <path d="M90 8 L121 91 L104 133 L90 151 L76 133 L59 91 Z" fill="url(#blade)" stroke="#ff9a9a" stroke-width="2"/>
+    <path d="M90 8 L90 151 L76 133 L59 91 Z" fill="#fff0e8" opacity=".22"/>
+    <path d="M90 18 L98 91 L90 128 L82 91 Z" fill="#fff" opacity=".28"/>
+    <!-- Guarda -->
+    <path d="M35 125 Q60 116 75 128 L90 141 L105 128 Q120 116 145 125 L137 143 Q115 140 102 155 L90 164 L78 155 Q65 140 43 143 Z" fill="url(#metal)" stroke="#ff777b" stroke-width="2"/>
+    <!-- Empuñadura -->
+    <path d="M80 151 L100 151 L105 190 L90 207 L75 190 Z" fill="#64101b" stroke="#d94a55" stroke-width="2"/>
+    <path d="M81 161 L99 177 M80 176 L101 191" stroke="#ff9b91" stroke-width="5" opacity=".8"/>
+    <path d="M90 198 L103 209 L90 217 L77 209 Z" fill="#bd2638" stroke="#ff8c8c" stroke-width="2"/>
+    <!-- Medallón central y calavera estilizada -->
+    <circle cx="90" cy="139" r="22" fill="#26090e" stroke="#ff777b" stroke-width="3"/>
+    <circle cx="90" cy="139" r="17" fill="#8f1425" stroke="#e84a55" stroke-width="1.5"/>
+    <path d="M79 135 Q79 125 90 125 Q101 125 101 135 L98 144 L95 148 L85 148 L82 144 Z" fill="#ffe4dc"/>
+    <path d="M83 135 L88 137 L87 141 L82 140 Z M92 137 L97 135 L98 140 L93 141 Z" fill="#3a0910"/>
+    <path d="M88 144 L92 144 L90 147 Z" fill="#3a0910"/>
+    <path d="M85 149 L95 149 M87 148 L87 152 M90 148 L90 152 M93 148 L93 152" stroke="#ffe4dc" stroke-width="1.5"/>
+   </svg>
+  </div><div class="art-caption">TU PRÓXIMA AVENTURA COMIENZA AQUÍ</div></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="countMods">02</b><small>Mods en catálogo</small></div>
+  <div class="stat"><b>1.4+</b><small>Terraria móvil · referencia</small></div>
+  <div class="stat"><b>BL</b><small>Comunidad Bunny Loader</small></div>
+ </div>
+ <section id="mods">
+  <div class="section-head"><div><div class="eyebrow">La colección</div><h2>Explora los mods</h2><p>Encuentra tu próxima modificación favorita.</p></div></div>
+  <div class="toolbar"><input class="search" id="search" placeholder="Buscar mods por nombre o descripción…"><select class="filter" id="category"><option value="Todos">Todas las categorías</option><option>Jefes</option><option>Armas</option><option>Armaduras</option><option>Contenido</option><option>Texturas</option></select></div>
+  <div class="grid" id="modGrid"></div>
+ </section>
+ <section id="publicar">
+  <div class="publish">
+   <div><div class="eyebrow">Comparte tu creación</div><h2>Publica tu mod<br>en la comunidad.</h2>
+    <p>Añade los datos de tu proyecto, una imagen y el archivo del mod o un enlace externo de descarga.</p>
+    <div class="notice">Importante: esta versión guarda las publicaciones en este navegador. Para que otros usuarios vean tus mods desde sus dispositivos, la web necesitará alojamiento y una base de datos/servidor.</div>
+   </div>
+   <form class="formgrid" id="publishForm">
+    <label class="field">Nombre del mod<input id="modName" required maxlength="50" placeholder="Ej. Infernal Foruion"></label>
+    <label class="field">Categoría<select id="modCategory"><option>Jefes</option><option>Armas</option><option>Armaduras</option><option>Contenido</option><option>Texturas</option></select></label>
+    <label class="field">Descripción<textarea id="modDescription" required maxlength="220" placeholder="¿Qué añade tu mod?"></textarea></label>
+    <label class="field">Versión / compatibilidad<input id="modVersion" placeholder="Ej. v1.0 · Bunny Loader 0.5.x"></label>
+    <label class="field">Archivo del mod (opcional)<input id="modFile" type="file" accept=".zip,.tmod,.rar,.7z"></label>
+    <label class="field">O enlace de descarga (opcional)<input id="modUrl" type="url" placeholder="https://…"></label>
+    <label class="field">Imagen de portada (opcional)<input id="modImage" type="file" accept="image/*"></label>
+    <button class="primary" type="submit">＋ Añadir al catálogo</button>
+    <div class="hint">No subas archivos de terceros sin permiso. Comprueba que el enlace sea seguro y que el mod sea compatible con la versión indicada.</div>
+   </form>
+  </div>
+ </section>
+ <section id="acerca"><div class="section-head"><div><div class="eyebrow">Sobre el proyecto</div><h2>Hecho para la comunidad</h2><p>Terraria Mods Hub es un catálogo independiente de proyectos de la comunidad. No está afiliado oficialmente con Terraria ni con Bunny Loader.</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Terraria Mods Hub · Comunidad de mods</span><span>Creado para exploradores de otros mundos 🔥</span></div></footer>
+<dialog id="details"><button class="close" id="closeDialog">×</button><div id="detailContent"></div></dialog>
+<script>
+const starter=[
+ {id:"starter1",name:"Dragon Ball GT",category:"Contenido",description:"Proyecto de mod inspirado en Dragon Ball GT para Terraria móvil.",version:"En desarrollo · Bunny Loader",symbol:"🐉",url:"",fileName:"",image:""},
+ {id:"starter2",name:"Infernal Foruion",category:"Jefes",description:"Un proyecto de jefe infernal con presencia imponente y nuevos desafíos.",version:"Concepto en desarrollo",symbol:"🔥",url:"",fileName:"",image:""}
+];
+let mods=JSON.parse(localStorage.getItem("tmh_mods")||"null")||starter;
+const objectUrls=[];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("tmh_mods",JSON.stringify(mods));}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const q=$("search").value.toLowerCase(),cat=$("category").value;
+ const list=mods.filter(m=>(cat==="Todos"||m.category===cat)&&(`${m.name} ${m.description}`.toLowerCase().includes(q)));
+ $("countMods").textContent=String(mods.length).padStart(2,"0");
+ $("modGrid").innerHTML=list.length?list.map(m=>`<article class="mod"><div class="cover">${m.image?`<img src="${m.image}" alt="">`:`<span>${m.symbol||"🔥"}</span>`}<span class="tag">${esc(m.category)}</span></div><div class="modbody"><h3>${esc(m.name)}</h3><p>${esc(m.description)}</p><div class="meta"><span>${esc(m.version||"Versión no indicada")}</span><span>Terraria · BL</span></div><button class="secondary" onclick="showDetails('${esc(m.id)}')">Ver detalles</button></div></article>`).join(""):`<div class="empty">No encontramos mods con esa búsqueda. ¡Prueba otra categoría o publica el primero!</div>`;
+}
+function showDetails(id){
+ const m=mods.find(x=>x.id===id);if(!m)return;
+ $("detailContent").innerHTML=`<div class="eyebrow">${esc(m.category)}</div><h2>${esc(m.name)}</h2><p>${esc(m.description)}</p><p><b>Versión:</b> ${esc(m.version||"No indicada")}</p>${m.fileName?`<p><b>Archivo:</b> ${esc(m.fileName)}</p>`:""}${m.url?`<p><a class="primary" target="_blank" rel="noopener" href="${esc(m.url)}">Abrir enlace de descarga ↗</a></p>`:""}${m.downloadUrl?`<p><a class="primary" href="${esc(m.downloadUrl)}" download="${esc(m.fileName||m.name)}">Descargar archivo ↓</a></p>`:""}<p class="hint">Comprueba siempre la compatibilidad y analiza los archivos antes de instalarlos.</p>`;
+ $("details").showModal();
+}
+$("closeDialog").onclick=()=>$("details").close();
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);
+$("publishForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const file=$("modFile").files[0],img=$("modImage").files[0],url=$("modUrl").value.trim();
+ if(!file&&!url){alert("Añade un archivo o un enlace de descarga para publicar el mod.");return;}
+ const add=img?new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(img);}):Promise.resolve("");
+ add.then(imageData=>{
+  const mod={id:"mod"+Date.now(),name:$("modName").value.trim(),category:$("modCategory").value,description:$("modDescription").value.trim(),version:$("modVersion").value.trim()||"Versión no indicada",symbol:"🔥",url,fileName:file?file.name:"",image:imageData,downloadUrl:""};
+  if(file){const localUrl=URL.createObjectURL(file);objectUrls.push(localUrl);mod.downloadUrl=localUrl;}
+  mods.unshift(mod);save();render();e.target.reset();alert("¡Mod añadido al catálogo de este navegador!");
+ });
+});
+render();
+</script>
+</body>
+</html>
